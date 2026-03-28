@@ -1,0 +1,7 @@
+# Lean / mathlib artifacts
+*.olean
+/build
+/.lake
+/.cache
+.env
+.DS_Store
