@@ -1,0 +1,25 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [ main, weils-faithful-integration ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Lean
+        uses: gravicappa/setup-lean@v1
+        with:
+          lean-version: '4.1.0' # passe an eure Version an
+      - name: Install dependencies
+        run: |
+          # Beispiel: lake
+          lake configure
+          lake build
+      - name: Run lean make
+        run: |
+          lean --make
